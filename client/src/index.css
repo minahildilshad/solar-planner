@@ -1,0 +1,7 @@
+/* Tailwind v4: this one line turns Tailwind on. */
+@import "tailwindcss";
+
+body {
+  background-color: #f8fafc; /* very light grey-blue */
+  color: #0f172a;
+}

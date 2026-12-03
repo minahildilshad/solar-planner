@@ -1,0 +1,40 @@
+{
+  "app": {
+    "title": "Solar Planner",
+    "tagline": "Find out what solar system suits your home in Pakistan."
+  },
+  "form": {
+    "inputModeLabel": "What do you know about your electricity use?",
+    "modeUnits": "Monthly units (kWh)",
+    "modeBill": "Monthly bill (PKR)",
+    "amountLabelUnits": "Units used per month",
+    "amountLabelBill": "Bill amount per month",
+    "amountHintUnits": "Find this on your bill as \"Units consumed\". Example: 450",
+    "amountHintBill": "The total you pay each month. Example: 25000",
+    "unitsSuffix": "kWh",
+    "billSuffix": "PKR",
+    "systemTypeLabel": "Which type of solar system?",
+    "submit": "Calculate",
+    "submitting": "Calculating...",
+    "errorAmount": "Please enter a number greater than 0.",
+    "errorServer": "Could not reach the server. Please try again."
+  },
+  "systemTypes": {
+    "on-grid": {
+      "name": "On-grid",
+      "description": "Connected to the grid. Cheapest. Sends extra power back to the grid. No power during outages."
+    },
+    "hybrid": {
+      "name": "Hybrid (with battery)",
+      "description": "Grid plus a battery. Keeps your lights on during load-shedding. Costs more."
+    },
+    "off-grid": {
+      "name": "Off-grid",
+      "description": "No grid connection at all. Runs fully on solar and batteries. Highest cost."
+    }
+  },
+  "results": {
+    "placeholder": "Results (temporary view, the real results page comes in the next step)",
+    "back": "Back"
+  }
+}
