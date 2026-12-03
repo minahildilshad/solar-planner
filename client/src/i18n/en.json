@@ -33,6 +33,22 @@
       "description": "No grid connection at all. Runs fully on solar and batteries. Highest cost."
     }
   },
+  "admin": {
+    "title": "Admin: price assumptions",
+    "intro": "Change a value and press Save. New calculations use it immediately.",
+    "passwordLabel": "Admin password",
+    "login": "Log in",
+    "checking": "Checking...",
+    "logout": "Log out",
+    "wrongPassword": "Wrong password.",
+    "disabled": "Admin is turned off on the server (ADMIN_PASSWORD is not set).",
+    "serverError": "Could not reach the server.",
+    "save": "Save",
+    "saving": "Saving...",
+    "saved": "Saved",
+    "invalidNumber": "Enter a number, 0 or more.",
+    "backToApp": "Back to the planner"
+  },
   "results": {
     "title": "Your solar estimate",
     "summary": "Based on about {{units}} units per month, a {{type}} system of {{kw}} kW with {{panels}} panels is recommended.",
