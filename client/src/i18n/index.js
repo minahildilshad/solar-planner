@@ -1,20 +1,25 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './en.json';
+import ur from './ur.json';
 
 // HOW TRANSLATION WORKS
 // Components never contain visible text. They call t('form.submit') and
 // i18next looks that key up in the file for the current language.
 //
-// TO ADD URDU LATER:
-//   1. create src/i18n/ur.json with the same keys as en.json
-//   2. import it here and add:   ur: { translation: ur }
-//   3. add a language switch that calls i18n.changeLanguage('ur')
-// The setDirection() function below already flips the page to right-to-left.
+// ur.json is only PARTLY translated for now. Any key missing from ur.json
+// automatically shows the English text (see fallbackLng below), so the app
+// never breaks. To finish Urdu: copy every key from en.json into ur.json and
+// translate the values. No code changes needed.
+//
+// To add another language: create the json file, import it here, add it to
+// `resources`, and add it to LANGUAGES in components/LanguageSwitch.jsx.
+// setDirection() below already flips the page to right-to-left for Urdu.
 
 i18n.use(initReactI18next).init({
   resources: {
     en: { translation: en },
+    ur: { translation: ur },
   },
   lng: 'en',
   fallbackLng: 'en', // if a key is missing in Urdu, show the English text

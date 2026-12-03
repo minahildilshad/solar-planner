@@ -10,14 +10,47 @@ cost, monthly savings, and payback time.
 ## Structure
 
 - `server/` – Node.js + Express API and SQLite database
+  - `src/calc/calculator.js` – all the maths (pure functions, unit tested)
+  - `src/config/defaultAssumptions.js` – the only place default prices live
 - `client/` – React (Vite) + Tailwind CSS frontend
+  - `src/i18n/` – translations (`en.json`, `ur.json`)
 
 ## Rule: no hardcoded prices
 
 Every price and rate (panel price per watt, inverter, battery, electricity rate,
-sun hours) lives in one config / database table and can be edited on the Admin page.
-The calculation code only receives these values as input.
+sun hours) lives in the SQLite `assumptions` table and can be edited on the Admin
+page (`/admin`). The calculation code only receives these values as input.
+The values in `defaultAssumptions.js` are **placeholders**: replace them with real quotes.
 
-## Status
+## Run it
 
-Under construction. See git history for progress.
+You need Node.js 20+ (built on 24).
+
+```
+# Terminal 1: API on http://localhost:3001
+cd server
+npm install
+copy .env.example .env     # Windows (use cp on Mac/Linux), then set ADMIN_PASSWORD in .env
+npm run dev
+
+# Terminal 2: website on http://localhost:5173
+cd client
+npm install
+npm run dev
+```
+
+- Planner: http://localhost:5173
+- Admin: http://localhost:5173/admin (needs the password from `server/.env`)
+
+## Tests
+
+```
+cd server
+npm test
+```
+
+## Adding / finishing Urdu
+
+`client/src/i18n/ur.json` is only partly translated. Missing keys fall back to
+English. Copy the remaining keys from `en.json` and translate the values.
+No code changes are needed; the page already flips to right-to-left.
