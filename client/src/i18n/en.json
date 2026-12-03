@@ -34,7 +34,37 @@
     }
   },
   "results": {
-    "placeholder": "Results (temporary view, the real results page comes in the next step)",
-    "back": "Back"
+    "title": "Your solar estimate",
+    "summary": "Based on about {{units}} units per month, a {{type}} system of {{kw}} kW with {{panels}} panels is recommended.",
+    "systemSize": "System size",
+    "panels": "Number of panels",
+    "totalCost": "Estimated total cost",
+    "monthlySavings": "Estimated monthly savings",
+    "payback": "Payback time",
+    "paybackValue": "{{years}} years",
+    "paybackNever": "Not available",
+    "paybackNote": "Years until your savings equal what you paid.",
+    "battery": "Battery size",
+    "kw": "{{value}} kW",
+    "kwh": "{{value}} kWh",
+    "pkr": "PKR {{value}}",
+    "breakdownTitle": "Where the cost goes",
+    "breakdown": {
+      "panels": "Solar panels",
+      "inverter": "Inverter",
+      "battery": "Battery",
+      "installation": "Installation and other"
+    },
+    "chartTitle": "Your savings over time",
+    "chartDescription": "This line shows your savings minus what you paid. Below zero you are still paying the system off. When it crosses zero, the system has paid for itself.",
+    "chartNet": "Net position",
+    "chartPayback": "Payback",
+    "chartYear": "Year",
+    "chartAria": "Line chart of net savings over {{years}} years. Payback is at {{payback}} years.",
+    "chartAriaNoPayback": "Line chart of net savings over {{years}} years. The system does not pay back in this time.",
+    "disclaimerTitle": "These are estimates, not a final quote.",
+    "disclaimerBody": "Real prices, sunlight, and your actual electricity use will differ. Savings are shown as the same every year, without price rises or panel ageing. Ask installers for a written quote before you decide.",
+    "noResult": "No result to show yet.",
+    "back": "Start again"
   }
 }
