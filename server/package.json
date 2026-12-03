@@ -3,11 +3,15 @@
   "version": "1.0.0",
   "description": "Solar Planner API",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "db:show": "node src/showAssumptions.js"
+    "test": "vitest run",
+    "db:show": "node src/showAssumptions.js",
+    "test:watch": "vitest"
   },
   "type": "module",
   "dependencies": {
     "better-sqlite3": "^13.2.0"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }
