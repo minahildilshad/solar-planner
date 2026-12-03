@@ -39,6 +39,10 @@ const REQUIRED_ASSUMPTIONS = [
   'offGridBatteryFraction',
 ];
 
+// These are used as divisors, so zero would break the math.
+// (The Admin API also uses this list to refuse bad edits.)
+export const MUST_BE_POSITIVE = ['electricityRatePerUnit', 'sunHoursPerDay', 'performanceRatio', 'panelWatt'];
+
 // ---------- Small helpers --------------------------------------------------
 
 const round = (n, decimals = 0) => {
@@ -61,8 +65,7 @@ function validate(input, a) {
       throw new Error(`Missing or invalid assumption: ${key}`);
     }
   }
-  // These are used as divisors, so zero would break the math.
-  for (const key of ['electricityRatePerUnit', 'sunHoursPerDay', 'performanceRatio', 'panelWatt']) {
+  for (const key of MUST_BE_POSITIVE) {
     if (a[key] <= 0) throw new Error(`Assumption ${key} must be greater than 0`);
   }
 }
