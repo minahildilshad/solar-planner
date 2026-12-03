@@ -1,0 +1,13 @@
+{
+  "name": "solar-planner-server",
+  "version": "1.0.0",
+  "description": "Solar Planner API",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:show": "node src/showAssumptions.js"
+  },
+  "type": "module",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  }
+}
