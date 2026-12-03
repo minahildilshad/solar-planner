@@ -1,25 +1,35 @@
-import Database from 'better-sqlite3';
+import { createClient } from '@libsql/client';
 import fs from 'node:fs';
 import path from 'node:path';
 import { defaultAssumptions } from './config/defaultAssumptions.js';
 
-// Where the database file lives. Can be overridden (tests use ':memory:').
-const DEFAULT_DB_PATH = path.join(process.cwd(), 'data', 'solar.db');
+// WHICH DATABASE?
+// We use libSQL, a version of SQLite that can run in two ways with the SAME code:
+//   - a local file, for development:   file:data/solar.db
+//   - Turso (hosted SQLite), online:   libsql://your-db.turso.io  (+ auth token)
+// The address comes from the DATABASE_URL environment variable.
+// All calls are async (they use `await`) because a hosted database is a network call.
+const DEFAULT_URL = 'file:data/solar.db';
 
 /**
- * Opens the database, creates the table if needed, and fills in any
+ * Connects to the database, creates the table if needed, and fills in any
  * default assumptions that are not in the table yet.
+ *   url       e.g. 'file:data/solar.db', 'libsql://...', or ':memory:' (tests)
+ *   authToken only needed for Turso
  */
-export function openDb(dbPath = DEFAULT_DB_PATH) {
-  // Make sure the folder exists (skip for the in-memory database).
-  if (dbPath !== ':memory:') {
-    fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+export async function openDb(url = DEFAULT_URL, authToken = undefined) {
+  // For a local file, make sure its folder exists.
+  if (url.startsWith('file:')) {
+    const filePath = url.slice('file:'.length)
+    if (filePath && filePath !== ':memory:') {
+      fs.mkdirSync(path.dirname(path.resolve(filePath)), { recursive: true });
+    }
   }
 
-  const db = new Database(dbPath);
+  const db = createClient({ url, authToken: authToken || undefined });
 
   // One row per assumption. `key` is unique, so there can be no duplicates.
-  db.exec(`
+  await db.execute(`
     CREATE TABLE IF NOT EXISTS assumptions (
       key         TEXT PRIMARY KEY,
       value       REAL NOT NULL,
@@ -30,7 +40,7 @@ export function openDb(dbPath = DEFAULT_DB_PATH) {
     )
   `);
 
-  seedDefaults(db);
+  await seedDefaults(db);
   return db;
 }
 
@@ -39,36 +49,52 @@ export function openDb(dbPath = DEFAULT_DB_PATH) {
  * "INSERT OR IGNORE" means: if the key is already there, do nothing.
  * So prices you edited on the Admin page are never overwritten,
  * but a new assumption added to the defaults file appears automatically.
+ * `batch` sends all the inserts together as one all-or-nothing transaction.
  */
-function seedDefaults(db) {
-  const insert = db.prepare(`
-    INSERT OR IGNORE INTO assumptions (key, value, unit, label, description)
-    VALUES (@key, @value, @unit, @label, @description)
-  `);
-  const seedAll = db.transaction((items) => {
-    for (const item of items) insert.run(item);
-  });
-  seedAll(defaultAssumptions);
+async function seedDefaults(db) {
+  await db.batch(
+    defaultAssumptions.map((item) => ({
+      sql: `INSERT OR IGNORE INTO assumptions (key, value, unit, label, description)
+            VALUES (:key, :value, :unit, :label, :description)`,
+      args: {
+        key: item.key,
+        value: item.value,
+        unit: item.unit,
+        label: item.label,
+        description: item.description,
+      },
+    })),
+    'write',
+  );
 }
 
 /** Returns all rows (with labels and units), for the Admin page. */
-export function getAssumptionRows(db) {
-  return db
-    .prepare('SELECT key, value, unit, label, description FROM assumptions ORDER BY rowid')
-    .all();
+export async function getAssumptionRows(db) {
+  const result = await db.execute(
+    'SELECT key, value, unit, label, description FROM assumptions ORDER BY rowid',
+  );
+  // Each row comes back as an object-like row; copy into plain objects.
+  return result.rows.map((row) => ({
+    key: row.key,
+    value: row.value,
+    unit: row.unit,
+    label: row.label,
+    description: row.description,
+  }));
 }
 
 /** Returns a plain object { key: value }, which is what the calculator wants. */
-export function getAssumptions(db) {
+export async function getAssumptions(db) {
   const result = {};
-  for (const row of getAssumptionRows(db)) result[row.key] = row.value;
+  for (const row of await getAssumptionRows(db)) result[row.key] = row.value;
   return result;
 }
 
 /** Changes one value. Returns true if the key exists, false otherwise. */
-export function updateAssumption(db, key, value) {
-  const info = db
-    .prepare("UPDATE assumptions SET value = ?, updated_at = datetime('now') WHERE key = ?")
-    .run(value, key);
-  return info.changes === 1;
+export async function updateAssumption(db, key, value) {
+  const info = await db.execute({
+    sql: "UPDATE assumptions SET value = ?, updated_at = datetime('now') WHERE key = ?",
+    args: [value, key],
+  });
+  return info.rowsAffected === 1;
 }

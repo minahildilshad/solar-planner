@@ -8,12 +8,13 @@ import { getAssumptions } from '../db.js';
 export function calculateRouter(db) {
   const router = Router();
 
-  router.post('/', (req, res) => {
+  router.post('/', async (req, res) => {
     const { mode, amount, systemType } = req.body ?? {};
     try {
       // Read the CURRENT prices from the database on every request, so an
       // Admin edit takes effect immediately, with no server restart.
-      const result = calculate({ mode, amount, systemType }, getAssumptions(db));
+      const assumptions = await getAssumptions(db);
+      const result = calculate({ mode, amount, systemType }, assumptions);
       res.json(result);
     } catch (err) {
       // The calculator throws clear messages for bad input ("amount must be...").

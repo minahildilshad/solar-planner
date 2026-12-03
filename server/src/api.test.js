@@ -5,9 +5,9 @@ import { createApp } from './app.js';
 
 let db, app;
 
-beforeEach(() => {
+beforeEach(async () => {
   process.env.ADMIN_PASSWORD = 'secret123';
-  db = openDb(':memory:'); // a fresh throwaway database for every test
+  db = await openDb(':memory:'); // a fresh throwaway database for every test
   app = createApp(db);
 });
 afterEach(() => db.close());
